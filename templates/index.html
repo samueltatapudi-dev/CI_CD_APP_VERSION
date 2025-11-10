@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACEest Fitness V1.1 (Flask)</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .card { border: 1px solid #ddd; padding: 1rem; border-radius: 8px; max-width: 640px; }
+    input, select { padding: .5rem; width: 100%; margin: .25rem 0 .75rem; }
+    button { padding: .5rem .75rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+    .col { border: 1px solid #eee; border-radius: 6px; padding: .75rem; }
+    ul { margin: .25rem 0 0 1.25rem; }
+  </style>
+</head>
+<body>
+  <h1>ACEest Fitness V1.1 (Flask)</h1>
+  <div class="card">
+    <form method="post" action="{{ url_for('add') }}">
+      <label>Category</label>
+      <select name="category">
+        {% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+      </select>
+      <label>Exercise</label>
+      <input type="text" name="exercise" required>
+      <label>Duration (minutes)</label>
+      <input type="number" name="duration" min="1" step="1" required>
+      <button type="submit">Add Session</button>
+      <a href="{{ url_for('summary') }}" style="margin-left:.5rem">View Summary</a>
+    </form>
+    <form method="post" action="{{ url_for('clear') }}" style="margin-top: .5rem;">
+      <button type="submit">Clear</button>
+    </form>
+  </div>
+
+  <h2>Sessions by Category</h2>
+  <div class="grid">
+    {% for cat, sessions in workouts.items() %}
+      <div class="col">
+        <strong>{{ cat }}</strong>
+        {% if sessions %}
+        <ul>
+          {% for s in sessions %}
+            <li>{{ s.exercise }} — {{ s.duration }} min</li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p>No sessions.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <p style="margin-top:1.5rem;color:#666">Total minutes: <strong>{{ total }}</strong></p>
+  <p style="margin-top:2rem;color:#666">File: ACEest_Fitness-V1.1 (converted)</p>
+</body>
+</html>
+
